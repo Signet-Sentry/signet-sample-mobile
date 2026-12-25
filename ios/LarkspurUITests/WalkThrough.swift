@@ -29,10 +29,9 @@ final class WalkThrough: XCTestCase {
         tap(app.buttons["Place order: $38"])
         tap(app.buttons["Check my ID"])
         // Signet's page. With test keys it offers the ways a check can end, instead of the camera.
-        tapOnPage(.button, "label BEGINSWITH 'Approved' AND label CONTAINS 'live selfie'")
-        tapOnPage(.button, "label == 'Skip to the result'")
-        // The page goes back to the app by itself after a moment. Its link does the same.
-        if !app.staticTexts["Thank you, Ada"].waitForExistence(timeout: 10) { tapOnPage(.link, "label == 'Return to Larkspur'") }
+        tapOnPage("label BEGINSWITH 'Approved' AND label CONTAINS 'live selfie'")
+        tapOnPage("label == 'Skip to the result'")
+        // The page goes back to the app by itself after a moment.
         see(app.staticTexts["Thank you, Ada"])
 
         tap(app.buttons["Sign out"])
@@ -53,8 +52,8 @@ final class WalkThrough: XCTestCase {
     }
 
     /// Taps something on Signet's page. iOS shows the page in a browser of its own, and lists what is on it under the app or under that browser.
-    private func tapOnPage(_ kind: XCUIElement.ElementType, _ name: String) {
-        func find(in place: XCUIApplication) -> XCUIElement { place.webViews.descendants(matching: kind).matching(NSPredicate(format: name)).firstMatch }
+    private func tapOnPage(_ name: String) {
+        func find(in place: XCUIApplication) -> XCUIElement { place.webViews.buttons.matching(NSPredicate(format: name)).firstMatch }
         let browser = XCUIApplication(bundleIdentifier: "com.apple.SafariViewService")
         for _ in 1...30 {
             if find(in: app).waitForExistence(timeout: 1) { return tap(find(in: app)) }

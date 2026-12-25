@@ -20,17 +20,5 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Signet's activity: it takes the person back from the ID check. The scheme is your package name, in lower case. -->
-        <activity
-            android:name="com.signetsentry.SignetRedirectActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="com.example.larkspur" android:host="verified" />
-            </intent-filter>
-        </activity>
     </application>
 </manifest>

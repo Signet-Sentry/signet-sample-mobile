@@ -77,7 +77,6 @@ The code for a sign-in from a new phone is then a random one, printed in the ser
 | Collecting a session ID, and going on without one | `session()` in `ShopModel.swift` and `ShopModel.kt` |
 | Showing the ID page and coming back from it | `checkId()` in `ShopModel.swift` and `MainActivity.kt` |
 | The calls to Signet and what to do with each answer | `server/server.mjs` |
-| The activity that brings a person back (Android) | `AndroidManifest.xml`, with your own package name |
 
 The rest stands in for what you have: a database, payment, sending the code, https. Also listen for the
 [webhook](https://signetsentry.com/guide/webhooks) `verification.completed`, which arrives even when somebody never comes back to the

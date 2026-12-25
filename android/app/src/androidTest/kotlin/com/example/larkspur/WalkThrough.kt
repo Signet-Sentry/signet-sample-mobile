@@ -41,8 +41,7 @@ class WalkThrough {
         // Signet's page, in the browser. With test keys it offers the ways a check can end, instead of the camera.
         tap(By.text(Pattern.compile("Approved.*live selfie.*", Pattern.DOTALL)))
         tap(By.text("Skip to the result"))
-        // The page goes back to the app by itself after a moment. Its link does the same.
-        if (!phone.wait(Until.hasObject(By.text("Thank you, Ada")), 10_000)) tap(By.text("Return to Larkspur"))
+        // The page goes back to the app by itself after a moment.
         see(By.text("Thank you, Ada"))
 
         tap(By.text("Sign out"))
