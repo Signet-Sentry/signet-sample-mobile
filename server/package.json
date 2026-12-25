@@ -1,0 +1,11 @@
+{
+  "name": "larkspur-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The server of Signet's sample shop apps: it holds the secret key and asks Signet for the decisions.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node --env-file=.env server.mjs" },
+  "dependencies": { "@signetsentry/server": "^2.2.0" }
+}
